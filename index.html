@@ -37,43 +37,76 @@
 </div>
 </section>
 
-<!-- 3. FEATURED PROJECT -->
+<!-- 3. PROJECTS -->
 <section class="flex flex-col gap-6 scroll-mt-24" id="projects">
-<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-<div class="flex flex-col gap-1"><span class="font-label-code text-label-code text-primary uppercase font-semibold">Featured project</span><h2 class="font-headline-lg text-headline-lg text-on-surface">Simpul Stok: multi-warehouse inventory SaaS</h2></div>
-<span class="font-label-badge text-label-badge text-tertiary">Solo project · Live demo</span>
-</div>
-<div class="bg-surface-container-lowest rounded-2xl shadow-md p-6 lg:p-8 flex flex-col lg:flex-row gap-8 items-start">
-<div class="flex-1 flex flex-col justify-between gap-6 min-w-0">
-<div class="flex flex-col gap-4">
-<p class="font-body-md text-body-md text-on-surface-variant">A multi-tenant inventory SaaS for cafés and retail chains, where stock stays consistent under concurrent requests and tenant data stays isolated. Try it as any role, no sign-up needed.</p>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
-<div class="flex items-start gap-2.5 p-3 rounded-lg bg-surface-container-low"><span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">shield</span><div class="flex flex-col min-w-0"><span class="text-on-surface text-sm font-semibold">Stock never goes negative</span><span class="font-caption text-caption text-tertiary">Warehouse row locks and conditional updates, tested with concurrent requests.</span></div></div>
-<div class="flex items-start gap-2.5 p-3 rounded-lg bg-surface-container-low"><span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">swap_horiz</span><div class="flex flex-col min-w-0"><span class="text-on-surface text-sm font-semibold">Transfers are all-or-nothing</span><span class="font-caption text-caption text-tertiary">One database transaction, warehouses locked in ID order.</span></div></div>
-<div class="flex items-start gap-2.5 p-3 rounded-lg bg-surface-container-low"><span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">sync_saved_locally</span><div class="flex flex-col min-w-0"><span class="text-on-surface text-sm font-semibold">Retries never double-count</span><span class="font-caption text-caption text-tertiary">Idempotency-Key on every stock change, enforced by the database.</span></div></div>
-<div class="flex items-start gap-2.5 p-3 rounded-lg bg-surface-container-low"><span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">domain_verification</span><div class="flex flex-col min-w-0"><span class="text-on-surface text-sm font-semibold">Each company's data is isolated</span><span class="font-caption text-caption text-tertiary">Every query scoped to the organization, checked by cross-tenant tests.</span></div></div>
-</div>
-<div class="flex flex-wrap gap-2 pt-2">
-<span class="px-2.5 py-1 rounded bg-surface-container text-tertiary font-label-code text-label-code">Express 5</span>
-<span class="px-2.5 py-1 rounded bg-surface-container text-tertiary font-label-code text-label-code">Sequelize</span>
-<span class="px-2.5 py-1 rounded bg-surface-container text-tertiary font-label-code text-label-code">PostgreSQL</span>
-<span class="px-2.5 py-1 rounded bg-surface-container text-tertiary font-label-code text-label-code">Zod</span>
-<span class="px-2.5 py-1 rounded bg-surface-container text-tertiary font-label-code text-label-code">JWT</span>
-<span class="px-2.5 py-1 rounded bg-surface-container text-tertiary font-label-code text-label-code">React</span>
-<span class="px-2.5 py-1 rounded bg-surface-container text-tertiary font-label-code text-label-code">Jest · Supertest</span>
+<div class="flex flex-col gap-1"><span class="font-label-code text-label-code text-primary uppercase font-semibold">Projects</span><h2 class="font-headline-lg text-headline-lg text-on-surface">Live apps you can try in one click</h2><p class="font-body-md text-body-md text-tertiary">Solo projects, each with a live demo, the code on GitHub, tests, and CI.</p></div>
+
+<article class="bg-surface-container-lowest rounded-2xl shadow-md p-6 lg:p-8 flex flex-col lg:flex-row gap-8 items-start">
+<div class="flex-1 flex flex-col gap-4 min-w-0">
+<div class="flex flex-wrap items-center gap-2"><span class="px-2.5 py-0.5 rounded-full bg-surface-container text-tertiary font-label-badge text-label-badge">Solo project</span><span class="font-label-code text-caption text-tertiary">Inventory · data integrity</span></div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Simpul Stok Mini</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Inventory app for one warehouse where stock can never go below zero.</p>
+<ul class="flex flex-col gap-2">
+<li class="flex items-start gap-2.5"><span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span><span class="font-body-sm text-body-sm text-on-surface-variant">Kept stock from going negative when two users take the last items at the same moment by running each stock change in one database transaction with row locking, backed by a database check constraint.</span></li>
+<li class="flex items-start gap-2.5"><span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span><span class="font-body-sm text-body-sm text-on-surface-variant">Enforced Admin and Staff permissions on the server and in the UI, covered by Jest/Supertest tests that run on every pull request in GitHub Actions.</span></li>
+<li class="flex items-start gap-2.5"><span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span><span class="font-body-sm text-body-sm text-on-surface-variant">Easy to evaluate: a landing page, one-click demo login per role, a guided "try this" card, and demo data that resets daily.</span></li>
+</ul>
+<div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded bg-surface-container-low text-tertiary font-label-code text-[12px]">Express</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-tertiary font-label-code text-[12px]">Sequelize</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-tertiary font-label-code text-[12px]">PostgreSQL</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-tertiary font-label-code text-[12px]">React</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-tertiary font-label-code text-[12px]">Redux Toolkit</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-tertiary font-label-code text-[12px]">Tailwind CSS</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-tertiary font-label-code text-[12px]">Jest · Supertest</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-tertiary font-label-code text-[12px]">GitHub Actions</span></div>
+<div class="flex flex-wrap items-center gap-3 pt-2">
+<a class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary text-on-primary font-label-badge text-label-badge shadow-sm hover:bg-secondary transition-all" href="https://stok.adharul.my.id" rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-[16px]">open_in_new</span><span>stok.adharul.my.id</span></a>
+<a class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container-low text-on-surface font-label-badge text-label-badge hover:bg-surface-container transition-all break-all" href="https://github.com/i-adharul/simpul-stok-mini" rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-[16px]">code</span><span>github.com/i-adharul/simpul-stok-mini</span></a>
 </div>
 </div>
-<div class="flex flex-wrap items-center gap-3 pt-4">
-<a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-on-primary font-label-badge text-label-badge shadow-sm hover:bg-secondary transition-all" href="https://simpulstok.adharul.my.id" rel="noopener noreferrer" target="_blank"><span>Try the live demo</span><span class="material-symbols-outlined text-[16px]">open_in_new</span></a>
-<a class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container-low text-on-surface font-label-badge text-label-badge hover:bg-surface-container transition-all" href="https://github.com/i-adharul/simpul-stok-express" rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-[16px]">code</span><span>View code</span></a>
-</div>
-</div>
-<!-- Real screenshot instead of an invented dashboard -->
 <figure class="w-full lg:w-[520px] shrink-0 bg-surface-container-low rounded-xl p-3 flex flex-col gap-2">
-<img alt="Simpul Stok dashboard with demo data: product summary, low stock, and recent activity" class="w-full rounded-lg" src="images/simpul-stok-dashboard.jpg" loading="lazy" width="1400" height="1044"/>
-<figcaption class="font-caption text-caption text-tertiary px-1">App screenshot with demo data.</figcaption>
+<img alt="Simpul Stok Mini products page as admin, with demo data" class="w-full rounded-lg" src="images/simpul-stok-mini.png" loading="lazy" width="1280" height="800"/>
+<figcaption class="font-caption text-caption text-tertiary px-1">Screenshot from the live demo.</figcaption>
 </figure>
+</article>
+
+<article class="bg-surface-container-lowest rounded-2xl shadow-md p-6 lg:p-8 flex flex-col lg:flex-row gap-8 items-start">
+<div class="flex-1 flex flex-col gap-4 min-w-0">
+<div class="flex flex-wrap items-center gap-2"><span class="px-2.5 py-0.5 rounded-full bg-surface-container text-tertiary font-label-badge text-label-badge">Solo project</span><span class="font-label-code text-caption text-tertiary">Realtime · caching</span></div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Stock &amp; Coin Live</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Realtime market dashboard for 20 US stocks and 5 crypto coins.</p>
+<ul class="flex flex-col gap-2">
+<li class="flex items-start gap-2.5"><span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span><span class="font-body-sm text-body-sm text-on-surface-variant">Pushed live prices to every open browser with Socket.IO from a single server-side poller that sends only the prices that changed, so external API calls stay the same no matter how many users are online.</span></li>
+<li class="flex items-start gap-2.5"><span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span><span class="font-body-sm text-body-sm text-on-surface-variant">Stayed within free API quotas by caching the last known prices, company profiles (24 hours), and news (30 minutes) in Redis, so pages answer from cache and keep working with an "old data" warning when a provider fails.</span></li>
+<li class="flex items-start gap-2.5"><span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span><span class="font-body-sm text-body-sm text-on-surface-variant">Added 24/7 crypto markets so the dashboard stays live while the US stock market is closed during Indonesian daytime.</span></li>
+</ul>
+<div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded bg-surface-container-low text-tertiary font-label-code text-[12px]">Express</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-tertiary font-label-code text-[12px]">Socket.IO</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-tertiary font-label-code text-[12px]">Redis</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-tertiary font-label-code text-[12px]">PostgreSQL</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-tertiary font-label-code text-[12px]">Finnhub API</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-tertiary font-label-code text-[12px]">CoinGecko API</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-tertiary font-label-code text-[12px]">React</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-tertiary font-label-code text-[12px]">Jest · Supertest</span></div>
+<div class="flex flex-wrap items-center gap-3 pt-2">
+<a class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary text-on-primary font-label-badge text-label-badge shadow-sm hover:bg-secondary transition-all" href="https://market.adharul.my.id" rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-[16px]">open_in_new</span><span>market.adharul.my.id</span></a>
+<a class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container-low text-on-surface font-label-badge text-label-badge hover:bg-surface-container transition-all break-all" href="https://github.com/i-adharul/stock-coin-live" rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-[16px]">code</span><span>github.com/i-adharul/stock-coin-live</span></a>
 </div>
+</div>
+<figure class="w-full lg:w-[520px] shrink-0 bg-surface-container-low rounded-xl p-3 flex flex-col gap-2">
+<img alt="Stock and Coin Live markets page with the stocks tab and the market-closed banner" class="w-full rounded-lg" src="images/stock-coin-live.png" loading="lazy" width="1280" height="800"/>
+<figcaption class="font-caption text-caption text-tertiary px-1">Screenshot from the live demo.</figcaption>
+</figure>
+</article>
+
+<article class="bg-surface-container-lowest rounded-2xl shadow-md p-6 lg:p-8 flex flex-col lg:flex-row gap-8 items-start">
+<div class="flex-1 flex flex-col gap-4 min-w-0">
+<div class="flex flex-wrap items-center gap-2"><span class="px-2.5 py-0.5 rounded-full bg-surface-container text-tertiary font-label-badge text-label-badge">Solo project</span><span class="font-label-code text-caption text-tertiary">AI agent · tool calling</span></div>
+<h3 class="font-headline-md text-headline-md text-on-surface">TanyaStok</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">AI assistant that answers stock questions in plain Indonesian from real data and sends low-stock alerts.</p>
+<ul class="flex flex-col gap-2">
+<li class="flex items-start gap-2.5"><span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span><span class="font-body-sm text-body-sm text-on-surface-variant">Built a LangGraph agent that calls tools (low-stock lookup, product search, alert) to answer from real database data instead of guessing; every answer shows which tools were used.</span></li>
+<li class="flex items-start gap-2.5"><span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span><span class="font-body-sm text-body-sm text-on-surface-variant">Connected TypeScript and Python services over REST with an internal key: NestJS owns the data and authentication, FastAPI runs the agent, and the agent sends real low-stock alerts to a Telegram channel.</span></li>
+<li class="flex items-start gap-2.5"><span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span><span class="font-body-sm text-body-sm text-on-surface-variant">Protected the free LLM quota with a daily message limit, a fallback model, and a 20-second timeout that shows a friendly "busy" message instead of hanging.</span></li>
+</ul>
+<div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded bg-surface-container-low text-tertiary font-label-code text-[12px]">NestJS</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-tertiary font-label-code text-[12px]">Prisma</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-tertiary font-label-code text-[12px]">PostgreSQL</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-tertiary font-label-code text-[12px]">FastAPI</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-tertiary font-label-code text-[12px]">LangGraph</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-tertiary font-label-code text-[12px]">Gemini API</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-tertiary font-label-code text-[12px]">Telegram Bot API</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-tertiary font-label-code text-[12px]">Next.js</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-tertiary font-label-code text-[12px]">Jest · pytest</span></div>
+<div class="flex flex-wrap items-center gap-3 pt-2">
+<a class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary text-on-primary font-label-badge text-label-badge shadow-sm hover:bg-secondary transition-all" href="https://tanyastok.adharul.my.id" rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-[16px]">open_in_new</span><span>tanyastok.adharul.my.id</span></a>
+<a class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container-low text-on-surface font-label-badge text-label-badge hover:bg-surface-container transition-all break-all" href="https://github.com/i-adharul/tanya-stok" rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-[16px]">code</span><span>github.com/i-adharul/tanya-stok</span></a>
+<a class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container-low text-on-surface font-label-badge text-label-badge hover:bg-surface-container transition-all" href="https://t.me/tanyastok_demo" rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-[16px]">send</span><span>t.me/tanyastok_demo</span></a>
+</div>
+</div>
+<figure class="w-full lg:w-[520px] shrink-0 bg-surface-container-low rounded-xl p-3 flex flex-col gap-2">
+<img alt="TanyaStok chat with answers from real data, the tools used, and the stock panel" class="w-full rounded-lg" src="images/tanyastok.png" loading="lazy" width="1280" height="800"/>
+<figcaption class="font-caption text-caption text-tertiary px-1">Screenshot from the live demo.</figcaption>
+</figure>
+</article>
 </section>
 
 <!-- 4. MORE PROJECTS -->
